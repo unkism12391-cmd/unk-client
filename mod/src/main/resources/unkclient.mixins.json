@@ -1,0 +1,27 @@
+{
+  "required": true,
+  "package": "com.unkclient.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "CameraMixin",
+    "EntityMixin",
+    "EquipmentRendererMixin",
+    "FogRendererMixin",
+    "GameRendererMixin",
+    "HitboxRendererMixin",
+    "ItemEntityRendererMixin",
+    "KeyboardMixin",
+    "LivingEntityMixin",
+    "MinecraftClientMixin",
+    "MouseMixin",
+    "OverlayTextureAccessor",
+    "PlayerEntityModelMixin",
+    "PlayerEntityRendererMixin",
+    "TextVisitFactoryMixin",
+    "WorldMixin",
+    "WorldRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

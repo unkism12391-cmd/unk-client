@@ -1,0 +1,99 @@
+{
+  "_help": "Each cosmetic: id, name, slot (head/back/aura), anchor (head = top of the head, turns with it; back = between the shoulders; feet = at the ground). Boxes are in Minecraft pixels (16 = one block) from the anchor: from/to corners and a color (#RRGGBB, optional alpha 0-1). Motion: spin (degrees/second, whole cosmetic), bob (pixels up/down), and per box: flap {amplitude, speed, side, pivotX} or orbit {radius, speed, phase}. trail adds particles behind you when you move. More can be added in config/unkclient/content/.",
+  "cosmetics": [
+    {
+      "id": "halo", "name": "Halo", "slot": "head", "anchor": "head", "spin": 40, "bob": 0.6,
+      "boxes": [
+        {"from": [-5, 11, -5], "to": [5, 12, -4], "color": "#FFE066"},
+        {"from": [-5, 11, 4], "to": [5, 12, 5], "color": "#FFE066"},
+        {"from": [-5, 11, -4], "to": [-4, 12, 4], "color": "#FFE066"},
+        {"from": [4, 11, -4], "to": [5, 12, 4], "color": "#FFE066"}
+      ]
+    },
+    {
+      "id": "crown", "name": "Crown", "slot": "head", "anchor": "head",
+      "boxes": [
+        {"from": [-4.5, 8, -4.5], "to": [4.5, 10, 4.5], "color": "#F5C542"},
+        {"from": [-4.5, 10, -4.5], "to": [-2.5, 12, -2.5], "color": "#F5C542"},
+        {"from": [2.5, 10, -4.5], "to": [4.5, 12, -2.5], "color": "#F5C542"},
+        {"from": [-4.5, 10, 2.5], "to": [-2.5, 12, 4.5], "color": "#F5C542"},
+        {"from": [2.5, 10, 2.5], "to": [4.5, 12, 4.5], "color": "#F5C542"},
+        {"from": [-1, 10, -4.7], "to": [1, 11.5, -4.5], "color": "#E0115F"},
+        {"from": [-1, 8.5, 4.5], "to": [1, 9.5, 4.7], "color": "#1E90FF"}
+      ]
+    },
+    {
+      "id": "witch_hat", "name": "Witch Hat", "slot": "head", "anchor": "head",
+      "boxes": [
+        {"from": [-7, 8, -7], "to": [7, 9, 7], "color": "#2B1A3D"},
+        {"from": [-4, 9, -4], "to": [4, 12, 4], "color": "#3A2352"},
+        {"from": [-4.1, 9, -4.1], "to": [4.1, 10, 4.1], "color": "#8E44AD"},
+        {"from": [-3, 12, -2], "to": [3, 15, 4], "color": "#3A2352"},
+        {"from": [-2, 15, 0], "to": [2, 17, 5], "color": "#3A2352"},
+        {"from": [-1, 17, 3], "to": [1, 18, 7], "color": "#3A2352"}
+      ]
+    },
+    {
+      "id": "bunny_ears", "name": "Bunny Ears", "slot": "head", "anchor": "head",
+      "boxes": [
+        {"from": [-3.5, 8, -0.5], "to": [-1.5, 15, 0.5], "color": "#F5F5F5", "flap": {"amplitude": 8, "speed": 3, "side": 1, "pivotX": -2.5, "axis": "z"}},
+        {"from": [1.5, 8, -0.5], "to": [3.5, 15, 0.5], "color": "#F5F5F5", "flap": {"amplitude": 8, "speed": 3, "side": -1, "pivotX": 2.5, "axis": "z"}},
+        {"from": [-3, 9, -0.6], "to": [-2, 14, -0.5], "color": "#FFB6C1"},
+        {"from": [2, 9, -0.6], "to": [3, 14, -0.5], "color": "#FFB6C1"}
+      ]
+    },
+    {
+      "id": "floating_diamond", "name": "Floating Diamond", "slot": "head", "anchor": "head", "spin": 120, "bob": 1.2,
+      "boxes": [
+        {"from": [-1, 13, -1], "to": [1, 14, 1], "color": "#B9F2FF"},
+        {"from": [-2, 14, -2], "to": [2, 16, 2], "color": "#5CE1E6"},
+        {"from": [-1, 16, -1], "to": [1, 17, 1], "color": "#B9F2FF"}
+      ]
+    },
+    {
+      "id": "angel_wings", "name": "Angel Wings", "slot": "back", "anchor": "back",
+      "boxes": [
+        {"from": [1, -8, -3], "to": [14, 6, -2], "color": "#FFFFFF", "alpha": 0.95, "flap": {"amplitude": 18, "speed": 2.5, "side": 1, "pivotX": 1}},
+        {"from": [-14, -8, -3], "to": [-1, 6, -2], "color": "#FFFFFF", "alpha": 0.95, "flap": {"amplitude": 18, "speed": 2.5, "side": -1, "pivotX": -1}},
+        {"from": [1, 2, -3.1], "to": [12, 6, -3], "color": "#E8F4FF", "flap": {"amplitude": 18, "speed": 2.5, "side": 1, "pivotX": 1}},
+        {"from": [-12, 2, -3.1], "to": [-1, 6, -3], "color": "#E8F4FF", "flap": {"amplitude": 18, "speed": 2.5, "side": -1, "pivotX": -1}}
+      ]
+    },
+    {
+      "id": "demon_wings", "name": "Demon Wings", "slot": "back", "anchor": "back",
+      "boxes": [
+        {"from": [1, -6, -3], "to": [13, 7, -2], "color": "#5A0A0A", "flap": {"amplitude": 14, "speed": 1.8, "side": 1, "pivotX": 1}},
+        {"from": [-13, -6, -3], "to": [-1, 7, -2], "color": "#5A0A0A", "flap": {"amplitude": 14, "speed": 1.8, "side": -1, "pivotX": -1}},
+        {"from": [1, 6, -3.2], "to": [14, 8, -2.8], "color": "#1A0000", "flap": {"amplitude": 14, "speed": 1.8, "side": 1, "pivotX": 1}},
+        {"from": [-14, 6, -3.2], "to": [-1, 8, -2.8], "color": "#1A0000", "flap": {"amplitude": 14, "speed": 1.8, "side": -1, "pivotX": -1}}
+      ]
+    },
+    {
+      "id": "orbiting_orbs", "name": "Orbiting Orbs", "slot": "aura", "anchor": "feet", "bob": 2,
+      "boxes": [
+        {"from": [-1.5, 16, -1.5], "to": [1.5, 19, 1.5], "color": "#FF5555", "orbit": {"radius": 11, "speed": 120, "phase": 0}},
+        {"from": [-1.5, 16, -1.5], "to": [1.5, 19, 1.5], "color": "#55FF55", "orbit": {"radius": 11, "speed": 120, "phase": 120}},
+        {"from": [-1.5, 16, -1.5], "to": [1.5, 19, 1.5], "color": "#5555FF", "orbit": {"radius": 11, "speed": 120, "phase": 240}}
+      ]
+    },
+    {
+      "id": "rainbow_ring", "name": "Rainbow Ring", "slot": "aura", "anchor": "feet", "spin": 60,
+      "rainbow": true,
+      "boxes": [
+        {"from": [-1, 0.2, -1], "to": [1, 0.6, 1], "color": "#FF0000", "orbit": {"radius": 12, "speed": 0, "phase": 0}},
+        {"from": [-1, 0.2, -1], "to": [1, 0.6, 1], "color": "#FF8800", "orbit": {"radius": 12, "speed": 0, "phase": 45}},
+        {"from": [-1, 0.2, -1], "to": [1, 0.6, 1], "color": "#FFFF00", "orbit": {"radius": 12, "speed": 0, "phase": 90}},
+        {"from": [-1, 0.2, -1], "to": [1, 0.6, 1], "color": "#00FF00", "orbit": {"radius": 12, "speed": 0, "phase": 135}},
+        {"from": [-1, 0.2, -1], "to": [1, 0.6, 1], "color": "#00FFFF", "orbit": {"radius": 12, "speed": 0, "phase": 180}},
+        {"from": [-1, 0.2, -1], "to": [1, 0.6, 1], "color": "#0066FF", "orbit": {"radius": 12, "speed": 0, "phase": 225}},
+        {"from": [-1, 0.2, -1], "to": [1, 0.6, 1], "color": "#8800FF", "orbit": {"radius": 12, "speed": 0, "phase": 270}},
+        {"from": [-1, 0.2, -1], "to": [1, 0.6, 1], "color": "#FF00AA", "orbit": {"radius": 12, "speed": 0, "phase": 315}}
+      ]
+    },
+    {
+      "id": "flame_trail", "name": "Flame Trail", "slot": "aura", "anchor": "feet",
+      "trail": "flame",
+      "boxes": []
+    }
+  ]
+}

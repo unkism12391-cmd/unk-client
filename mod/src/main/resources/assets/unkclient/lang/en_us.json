@@ -1,0 +1,20 @@
+{
+  "key.category.unkclient.main": "UNK Client",
+  "key.unkclient.menu": "UNK Menu",
+  "key.unkclient.phone": "UNK Phone",
+  "key.unkclient.toggle": "Toggle Vanilla / Optimized",
+  "key.unkclient.cycle": "Next Preset",
+  "key.unkclient.music_toggle": "Music: Play / Pause",
+  "key.unkclient.music_next": "Music: Next Song",
+  "key.unkclient.music_prev": "Music: Previous Song",
+  "key.unkclient.lyrics_style": "Music: Switch Lyrics Style",
+  "key.unkclient.zoom": "Zoom",
+  "key.unkclient.snaplook": "Snaplook",
+  "key.unkclient.freelook": "Speclook (Freelook)",
+  "key.unkclient.waypoint_add": "Add Waypoint Here",
+  "key.unkclient.waypoint_toggle": "Show / Hide All Waypoints",
+  "key.unkclient.world_map": "World Map",
+  "key.unkclient.fight_report": "Last Fight Report",
+  "key.unkclient.compass": "Compass",
+  "key.unkclient.emote_wheel": "Emote Wheel"
+}

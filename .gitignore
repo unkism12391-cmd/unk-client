@@ -1,0 +1,29 @@
+# Build output and caches
+dist/
+installer/unkclient.zip
+launcher/node_modules/
+mod/.gradle/
+mod/build/
+mod/work/
+mod/decompiled/
+mod/original-jar/
+.claude/
+mod/.claude/
+
+# Original / decompiled jars kept only for reference (not ours to share)
+reference/
+
+# Local-only helper with machine paths
+tools/javap.sh
+
+# Logs and OS junk
+*.log
+Thumbs.db
+.DS_Store
+
+# Easter-egg media we don't have the rights to share
+launcher/src/renderer/sounds/phonk.ogg
+launcher/src/renderer/sounds/love.ogg
+launcher/src/renderer/sounds/secret.ogg
+launcher/src/renderer/pfp.webp
+launcher/src/renderer/strange.webp

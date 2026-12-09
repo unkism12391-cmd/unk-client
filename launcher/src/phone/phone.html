@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self' blob: mediastream:; script-src 'self'; connect-src 'self' wss://0.peerjs.com https://0.peerjs.com">
+  <title>UNK Phone</title>
+  <link rel="stylesheet" href="phone.css">
+</head>
+<body>
+  <div class="phone">
+    <header class="bar" id="bar">
+      <span class="status-dot" id="status-dot" title="Offline"></span>
+      <div class="me">
+        <b>UNK Phone</b>
+        <small id="my-number">Not signed in</small>
+      </div>
+      <select id="presence" title="Your status" aria-label="Your status">
+        <option value="online">Online</option>
+        <option value="dnd">Do Not Disturb</option>
+        <option value="invisible">Appear Offline</option>
+      </select>
+      <button class="icon-btn" id="size-btn" title="Bigger video" aria-label="Bigger video" hidden>&#x26F6;</button>
+      <button class="icon-btn" id="hide-btn" title="Hide (Alt+P)" aria-label="Hide phone">&#x2013;</button>
+    </header>
+
+    <!-- Friends -->
+    <section class="screen active" id="screen-home">
+      <form class="dial" id="add-form" autocomplete="off">
+        <input id="add-input" placeholder="Add friend by Minecraft name" maxlength="16" spellcheck="false">
+        <button class="add-btn" id="add-btn" type="submit">Add</button>
+      </form>
+      <div class="lists">
+        <h2 id="requests-title" hidden>Requests</h2>
+        <ul class="contacts" id="requests"></ul>
+        <h2>Friends</h2>
+        <ul class="contacts" id="friends"></ul>
+        <p class="empty" id="friends-empty">Add a friend who uses UNK Client. Once they accept, you can chat and call.</p>
+      </div>
+    </section>
+
+    <!-- Chat with one friend -->
+    <section class="screen" id="screen-chat">
+      <div class="chat-head">
+        <button class="icon-btn" id="chat-back" aria-label="Back">&#x2190;</button>
+        <canvas class="head" id="chat-head" width="8" height="8"></canvas>
+        <div class="who"><b id="chat-name"></b><small id="chat-status"></small></div>
+        <button class="icon-btn" id="chat-remove" title="Remove friend" aria-label="Remove friend">&#x2715;</button>
+        <button class="round call tiny" id="chat-call" title="Call" aria-label="Call">&#x260E;</button>
+      </div>
+      <div class="messages" id="messages"></div>
+      <form class="dial" id="chat-form" autocomplete="off">
+        <input id="chat-input" placeholder="Message" maxlength="500">
+        <button class="add-btn" type="submit">Send</button>
+      </form>
+    </section>
+
+    <!-- Ringing, both ways -->
+    <section class="screen" id="screen-ring">
+      <div class="caller">
+        <canvas class="head big" id="ring-head" width="8" height="8"></canvas>
+        <h1 id="ring-name"></h1>
+        <p id="ring-label"></p>
+      </div>
+      <div class="ring-actions" id="ring-incoming">
+        <button class="round hangup" id="decline-btn" aria-label="Decline">&#x2715;</button>
+        <button class="round call" id="accept-btn" aria-label="Answer">&#x260E;</button>
+      </div>
+      <div class="ring-actions" id="ring-outgoing">
+        <button class="round hangup" id="cancel-btn" aria-label="Cancel">&#x2715;</button>
+      </div>
+    </section>
+
+    <!-- In a call -->
+    <section class="screen" id="screen-call">
+      <div class="stage" id="stage">
+        <video id="remote-video" autoplay playsinline muted></video>
+        <div class="stage-idle" id="stage-idle">
+          <canvas class="head big" id="call-head" width="8" height="8"></canvas>
+          <h1 id="call-name"></h1>
+        </div>
+        <div class="stage-top">
+          <span class="pill" id="call-timer">0:00</span>
+          <span class="pill live" id="their-pov" hidden>Watching their POV</span>
+          <span class="pill" id="call-quality" hidden></span>
+        </div>
+        <video id="self-video" autoplay playsinline muted hidden></video>
+      </div>
+      <audio id="remote-audio" autoplay></audio>
+      <div class="controls">
+        <button class="round small" id="mute-btn" aria-pressed="false" title="Mute mic">&#x1F399;</button>
+        <button class="round small" id="pov-btn" aria-pressed="false" title="Share your Minecraft POV">POV</button>
+        <button class="round hangup" id="hangup-btn" aria-label="Hang up">&#x2715;</button>
+      </div>
+    </section>
+
+    <div class="toast" id="toast" hidden></div>
+  </div>
+  <script src="phone.js"></script>
+</body>
+</html>

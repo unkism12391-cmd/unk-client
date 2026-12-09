@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "unkclient",
+  "version": "${version}",
+  "name": "UNK Client",
+  "description": "Setting presets with a plain vanilla menu.",
+  "authors": ["HornyDemon"],
+  "license": "All-Rights-Reserved",
+  "icon": "assets/unkclient/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.unkclient.UnkClient"]
+  },
+  "mixins": ["unkclient.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "fabric-api": "*",
+    "minecraft": "1.21.11",
+    "java": ">=21"
+  }
+}

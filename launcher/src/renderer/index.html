@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; img-src 'self' https: data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: file:; script-src 'self'; connect-src 'self' data: blob: https:">
+  <title>UNK Client</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="scene"></div>
+  <div id="scrim"></div>
+  <canvas id="petals"></canvas>
+
+  <div id="cinematic" aria-hidden="true">
+    <canvas id="cine-canvas"></canvas>
+    <div id="cine-stack">
+      <img id="cine-logo" src="logo.png" alt="">
+      <h1 id="cine-title"></h1>
+      <p id="cine-quote"></p>
+    </div>
+  </div>
+
+  <header id="titlebar">
+    <button class="brand" id="brand" aria-label="UNK Client"><span class="pfp brand-pfp"><img src="pfp.webp" alt=""></span><span>UNK CLIENT</span></button>
+    <div class="window-buttons">
+      <button id="min" aria-label="Minimize">&#8211;</button>
+      <button id="max" aria-label="Maximize">&#9633;</button>
+      <button id="close" aria-label="Close">&#215;</button>
+    </div>
+  </header>
+
+  <div id="app">
+    <nav id="rail" aria-label="Pages"></nav>
+
+    <main id="pages">
+      <section class="page active" id="page-home">
+        <div class="hero">
+          <div class="hero-left">
+            <p class="greeting"><span class="pfp greet-pfp"><img src="pfp.webp" alt=""></span><span class="dot"></span><span id="greeting"></span></p>
+            <h1 class="display logo" aria-label="UNK Client">
+              <svg viewBox="0 0 312 112" role="img" aria-hidden="true">
+                <g class="logo-mark">
+                  <!-- Withering: a black stem bowing under the head, a leaf hanging limp, one petal dried out, one falling. -->
+                  <g class="logo-stem" fill="#000" stroke="#2c2436" stroke-width="1" stroke-linejoin="round">
+                    <path d="M21 112 C18 96 16 80 22 68 C27 58 34 53 41 49 L43 52.5 C36.5 56 30 60.5 25.5 69.5 C20.5 80 22 96 25 112 Z"/>
+                    <path d="M20.5 90 C13 87.5 6 91 3 101 C11 101.5 17.5 97.5 20.5 90 Z"/>
+                    <path d="M23.5 75 C27 72 29 69 28.5 64.5 C25 66.5 23 70.5 23.5 75 Z" opacity=".85"/>
+                  </g>
+                  <g transform="translate(47 37) rotate(24) scale(.8) translate(-40 -40)">
+                    <g fill="#3a1180">
+                      <path d="M40 15 L45 31 L40 40 L35 31 Z" transform="rotate(45 40 40)"/>
+                      <path d="M40 15 L45 31 L40 40 L35 31 Z" transform="rotate(135 40 40)"/>
+                      <path d="M40 15 L45 31 L40 40 L35 31 Z" transform="rotate(315 40 40)"/>
+                    </g>
+                    <g id="logo-petal">
+                      <path d="M40 2 L29 27 L40 40 Z" fill="#a66bff"/>
+                      <path d="M40 2 L51 27 L40 40 Z" fill="#6d16e8"/>
+                    </g>
+                    <use href="#logo-petal" transform="rotate(90 40 40)"/>
+                    <use href="#logo-petal" transform="rotate(270 40 40)"/>
+                    <g transform="rotate(180 40 40)">
+                      <path d="M40 9 L31 28 L40 40 Z" fill="#5b4a72"/>
+                      <path d="M40 9 L48 29 L40 40 Z" fill="#3b2f4d"/>
+                    </g>
+                    <path d="M40 34 L46 40 L40 46 L34 40 Z" fill="#d9cdea"/>
+                  </g>
+                  <g class="logo-fall">
+                    <g transform="translate(70 92) rotate(118) scale(.55)">
+                      <path d="M0 -20 L-6 -6 L0 0 Z" fill="#a66bff"/>
+                      <path d="M0 -20 L6 -6 L0 0 Z" fill="#6d16e8"/>
+                    </g>
+                  </g>
+                </g>
+                <g class="logo-word" fill="#ece9f2" transform="translate(102 0)">
+                  <path d="M0 0 H16 V64 H44 V0 H60 V68 L48 80 H12 L0 68 Z"/>
+                  <path d="M72 0 H88 L116 50 V0 H132 V80 H116 L88 30 V80 H72 Z"/>
+                  <path d="M144 0 H160 V33 L186 0 H206 L177 37 L210 80 H190 L166 47 L160 54 V80 H144 Z"/>
+                </g>
+                <text x="103" y="108" textLength="207" lengthAdjust="spacing" fill="#8a8496" font-family="Outfit, sans-serif" font-weight="600" font-size="15">CLIENT</text>
+              </svg>
+            </h1>
+            <div class="chips" id="hero-chips"></div>
+            <div class="play-row">
+              <button id="play" class="play">PLAY</button>
+              <button id="play-more" class="play more" aria-label="Choose what to launch" aria-haspopup="true" aria-expanded="false">&#9662;</button>
+              <div id="play-menu" hidden></div>
+              <div id="instance-menu" hidden></div>
+            </div>
+            <div class="instance-pick" hidden>
+              <button id="instance-switch" aria-haspopup="true" aria-expanded="false"></button>
+            </div>
+            <p id="status"></p>
+            <div id="progress" hidden><div id="progress-bar"></div></div>
+          </div>
+          <div class="hero-right">
+            <div id="nametag"></div>
+            <canvas id="home-skin" title="Click me"></canvas>
+          </div>
+        </div>
+
+        <div id="recent-block">
+          <h2 class="section">Jump back in</h2>
+          <div id="recent" class="server-grid"></div>
+        </div>
+        <div class="section-row">
+          <h2 class="section">Servers</h2>
+          <button class="text-link" id="all-servers">View all</button>
+        </div>
+        <div id="home-servers" class="server-grid"></div>
+      </section>
+
+      <section class="page" id="page-library">
+        <div class="library">
+          <aside class="instance-side">
+            <h1>Library</h1>
+            <div id="instances" class="instance-list" role="listbox" aria-label="Instances"></div>
+            <div class="instance-actions">
+              <button id="new-instance" class="button">New instance</button>
+              <button id="import-pack" class="button secondary">Import .mrpack</button>
+              <button id="import-modrinth" class="button secondary">From Modrinth App</button>
+            </div>
+            <p id="instance-status" class="note" aria-live="polite"></p>
+          </aside>
+          <div class="instance-view">
+            <div class="instance-head">
+              <div id="instance-icon"></div>
+              <div class="instance-title">
+                <h2 id="instance-name"></h2>
+                <p id="instance-meta" class="note"></p>
+              </div>
+              <button id="instance-play" class="button">Play</button>
+            </div>
+            <div class="instance-tools">
+              <button id="open-mods" class="text-link">Open folder</button>
+              <button id="rename-instance" class="text-link">Rename</button>
+              <button id="remove-instance" class="text-link danger-link">Remove</button>
+            </div>
+            <label class="toggle-row" id="unk-mod-row">
+              <span><b>UNK Client mod</b><small id="unk-mod-note"></small></span>
+              <input id="unk-mod" type="checkbox" class="toggle">
+            </label>
+            <div class="tabs" id="content-tabs" role="tablist">
+              <button class="tab active" data-type="mod">Mods</button>
+              <button class="tab" data-type="resourcepack">Resource Packs</button>
+              <button class="tab" data-type="shader">Shaders</button>
+            </div>
+            <div id="drop-zone">Drop .jar mods, .zip packs, or a .mrpack here</div>
+            <input id="library-filter" type="search" placeholder="Filter" aria-label="Filter">
+            <div id="mod-list" class="list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-browse">
+        <div id="discover-list">
+          <h1>Browse</h1>
+          <div class="tabs" role="tablist">
+            <button class="tab active" data-type="mod">Mods</button>
+            <button class="tab" data-type="resourcepack">Resource Packs</button>
+            <button class="tab" data-type="shader">Shaders</button>
+            <button class="tab" data-type="modpack">Modpacks</button>
+          </div>
+          <p id="browse-target" class="note"></p>
+          <div class="filters">
+            <input id="search" type="search" placeholder="Search Modrinth" aria-label="Search">
+            <select id="sort" aria-label="Sort by">
+              <option value="relevance">Relevance</option>
+              <option value="downloads">Downloads</option>
+              <option value="follows">Follows</option>
+              <option value="newest">Newest</option>
+              <option value="updated">Updated</option>
+            </select>
+          </div>
+          <div id="categories" class="chips"></div>
+          <div id="search-results" class="list"></div>
+          <div id="pager"></div>
+        </div>
+        <div id="project" hidden></div>
+      </section>
+
+      <section class="page" id="page-servers">
+        <h1>Servers</h1>
+        <form id="server-form">
+          <input id="server-name" placeholder="Name" aria-label="Server name" required>
+          <input id="server-address" placeholder="play.example.com" aria-label="Server address" required>
+          <button class="button" type="submit">Add server</button>
+        </form>
+        <div id="my-servers-block">
+          <h2 class="section">Yours</h2>
+          <div id="my-servers" class="server-grid"></div>
+        </div>
+        <div class="section-head"><h2 class="section">Favorites</h2><button class="text-link" id="reset-favorites">Reset to default</button></div>
+        <p class="note">These show on Home. Use the arrows to reorder, Remove to drop one, and the star on your own servers to add them here.</p>
+        <div id="featured-servers" class="server-grid"></div>
+      </section>
+
+      <section class="page" id="page-wardrobe">
+        <h1>Wardrobe</h1>
+        <div class="wardrobe">
+          <canvas id="wardrobe-skin"></canvas>
+          <div class="wardrobe-side">
+            <h2 class="section" id="wardrobe-name"></h2>
+            <p class="note" id="wardrobe-worn"></p>
+            <div class="section-row">
+              <h2 class="section">Your skins</h2>
+              <button id="upload-skin" class="button">Upload skin</button>
+              <input id="skin-file" type="file" accept="image/png" hidden>
+            </div>
+            <p class="note">Add any 64x64 skin PNG, or drop one on the 3D preview.</p>
+            <div id="skin-library"></div>
+            <div id="capes-block" hidden>
+              <h2 class="section">Your capes</h2>
+              <div id="cape-list" class="chips"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <section class="page" id="page-console">
+        <div class="section-row">
+          <h1>Console</h1>
+          <div>
+            <button id="console-copy" class="text-link">Copy</button>
+            <button id="console-clear" class="text-link">Clear</button>
+          </div>
+        </div>
+        <input id="console-filter" type="search" placeholder="Filter the log" aria-label="Filter the log">
+        <pre id="console" tabindex="0"></pre>
+      </section>
+
+      <section class="page" id="page-glaze">
+        <div class="glaze-hero">
+          <div class="pfp-medal"><span class="pfp"><img id="glaze-logo" src="pfp.webp" alt="UNK"></span></div>
+          <h1 class="display small">SELF GLAZE</h1>
+          <blockquote id="famous-quote">"If Im not The Best, Then what am i?"</blockquote>
+          <p class="note centered">The Great UNK, probably mid-clutch</p>
+          <p id="glaze-message" aria-live="polite"></p>
+          <button id="glaze-button" class="button">Glaze UNK</button>
+          <p id="glaze-rank"></p>
+          <p id="glaze-count" class="note centered"></p>
+        </div>
+        <h2 class="section">Find UNK</h2>
+        <div id="links" class="link-grid"></div>
+        <h2 class="section">Official stats</h2>
+        <div id="glaze-stats" class="glaze-stats"></div>
+        <h2 class="section">What people are saying</h2>
+        <div id="glaze-reviews" class="list"></div>
+        <h2 class="section">Certified facts</h2>
+        <div id="glaze-facts" class="list"></div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <h1>Settings</h1>
+        <div class="panel">
+          <h2 class="section">Appearance</h2>
+          <div id="themes" class="theme-grid" role="radiogroup" aria-label="Scene"></div>
+          <span class="setting-label" id="accent-label">Accent color</span>
+          <div id="accents" class="swatches" role="radiogroup" aria-labelledby="accent-label"></div>
+          <input id="accent-custom" type="color" hidden>
+          <label class="toggle-row">
+            <span><b>Vanilla look</b><small>Minecraft's font, stone buttons and square panels, in your accent color. Off uses the rounded UNK look.</small></span>
+            <input id="vanilla-style" type="checkbox" class="toggle">
+          </label>
+          <h2 class="section">Customize</h2>
+          <span class="setting-label">Colors</span>
+          <div class="custom-colors" id="custom-colors">
+            <label><input type="color" data-color="bg"><span>Background</span></label>
+            <label><input type="color" data-color="panel"><span>Panels</span></label>
+            <label><input type="color" data-color="button"><span>Buttons</span></label>
+            <label><input type="color" data-color="text"><span>Text</span></label>
+            <label><input type="color" data-color="muted"><span>Small text</span></label>
+            <button class="button" id="reset-colors">Reset colors</button>
+          </div>
+          <span class="setting-label">Font</span>
+          <div class="custom-row">
+            <select id="ui-font">
+              <option value="pixel">Pixel (Minecraft style)</option>
+              <option value="outfit">Outfit (clean)</option>
+              <option value="system">Windows (Segoe UI)</option>
+              <option value="mono">Monospace</option>
+              <option value="custom">Your own font file</option>
+            </select>
+            <button class="button" id="pick-font">Load font file...</button>
+            <small id="font-name"></small>
+            <input id="font-file" type="file" accept=".ttf,.otf,.woff,.woff2" hidden>
+          </div>
+          <span class="setting-label">Background picture</span>
+          <div class="custom-row">
+            <button class="button" id="pick-background">Use my own picture...</button>
+            <button class="button" id="clear-background">Remove</button>
+            <input id="background-file" type="file" accept="image/*" hidden>
+          </div>
+          <label class="toggle-row">
+            <span><b>Animations</b><small>The intro, the moving skin on Home and the little effects. Off keeps everything still.</small></span>
+            <input id="animations" type="checkbox" class="toggle">
+          </label>
+          <label class="toggle-row">
+            <span><b>Falling petals</b><small>Pixel petals drifting over the scene</small></span>
+            <input id="petals-toggle" type="checkbox" class="toggle">
+          </label>
+          <label class="toggle-row">
+            <span><b>Startup animation</b><small>The chunk-loading intro when the launcher opens</small></span>
+            <input id="intro" type="checkbox" class="toggle">
+          </label>
+          <label class="toggle-row">
+            <span><b>Sound effects</b><small>The click when you press Play</small></span>
+            <input id="sounds" type="checkbox" class="toggle">
+          </label>
+          <div class="scale-row">
+            <label for="ui-scale" class="setting-label">Interface scale</label>
+            <span id="ui-scale-value"></span>
+          </div>
+          <input id="ui-scale" type="range" min="80" max="130" step="5">
+        </div>
+        <div class="panel">
+          <div class="scale-row">
+            <h2 class="section">Accounts</h2>
+            <button id="add-account" class="button secondary">Add account</button>
+          </div>
+          <div id="account-list"></div>
+        </div>
+        <div class="panel">
+          <h2 class="section">Background music</h2>
+          <p class="note" id="music-note"></p>
+          <div class="field music-row">
+            <select id="music-track" aria-label="Background track"></select>
+            <button id="music-open" class="button secondary" type="button">Open music folder</button>
+            <button id="music-refresh" class="button secondary" type="button">Refresh</button>
+          </div>
+          <div class="field">
+            <label for="music-volume">Volume <span id="music-volume-value"></span>%</label>
+            <input id="music-volume" type="range" min="0" max="100" step="1">
+          </div>
+          <div class="field">
+            <label for="music-fade">Fade in when the launcher opens: <span id="music-fade-value"></span>s</label>
+            <input id="music-fade" type="range" min="0" max="20" step="1">
+          </div>
+          <label class="field check"><input id="pause-unfocused" type="checkbox"> Pause music when the launcher isn't the active window</label>
+          <label class="field check"><input id="keep-music" type="checkbox"> Keep music playing while the game is running</label>
+        </div>
+        <div class="panel">
+          <h2 class="section">Java and memory</h2>
+          <div class="field">
+            <label for="ram"><span id="ram-value"></span> GB of RAM</label>
+            <input id="ram" type="range" min="2" step="1">
+          </div>
+          <div class="field">
+            <label for="jvm">Extra Java arguments</label>
+            <input id="jvm" type="text" placeholder="Leave empty unless you know you need this">
+          </div>
+        </div>
+        <div class="panel">
+          <h2 class="section">Game window</h2>
+          <label class="field check"><input id="fullscreen" type="checkbox"> Start fullscreen</label>
+          <div class="field row">
+            <label>Width <input id="game-width" type="number" min="640" step="10"></label>
+            <label>Height <input id="game-height" type="number" min="480" step="10"></label>
+          </div>
+          <label class="field check"><input id="hide-launch" type="checkbox"> Hide the launcher while the game is running</label>
+        </div>
+        <div class="panel">
+          <h2 class="section">In-game keys</h2>
+          <p class="note"><kbd>Right Shift</kbd> UNK Menu &nbsp; <kbd>K</kbd> Vanilla / Optimized &nbsp; <kbd>J</kbd> Next profile
+            &nbsp; <kbd>C</kbd> Zoom</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="new-dialog" class="dialog" hidden role="dialog" aria-modal="true" aria-labelledby="new-title">
+    <form class="dialog-box" id="new-form">
+      <h2 id="new-title">New instance</h2>
+      <label class="field">Name <input id="new-name" placeholder="My instance" maxlength="40" autocomplete="off"></label>
+      <div class="field">
+        <span id="new-loader-label">Loader</span>
+        <div id="new-loader" class="chips" role="radiogroup" aria-labelledby="new-loader-label"></div>
+      </div>
+      <div class="field">
+        <label for="new-version">Minecraft version</label>
+        <select id="new-version"></select>
+      </div>
+      <label class="field check"><input id="new-snapshots" type="checkbox"> Show snapshots</label>
+      <label class="field check" id="new-fps-row"><input id="new-fps" type="checkbox" checked> Add the UNK FPS mods that exist for this version</label>
+      <p id="new-status" class="note" aria-live="polite"></p>
+      <div class="dialog-buttons">
+        <button type="button" class="button secondary" id="new-cancel">Cancel</button>
+        <button type="submit" class="button" id="new-create">Create</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="modrinth-dialog" class="dialog" hidden role="dialog" aria-modal="true" aria-labelledby="modrinth-title">
+    <div class="dialog-box">
+      <h2 id="modrinth-title">Import from Modrinth App</h2>
+      <p class="note">Copies the profile's mods, resource packs, shaders, config, worlds and options into a new instance. Your Modrinth App stays untouched.</p>
+      <div id="modrinth-profiles" class="list"></div>
+      <div class="dialog-buttons">
+        <button type="button" class="button secondary" id="modrinth-close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="egg" hidden role="dialog" aria-modal="true" aria-labelledby="egg-title">
+    <div id="hearts" aria-hidden="true"></div>
+    <img id="egg-image" alt="" hidden>
+    <h1 id="egg-title" class="display small"></h1>
+    <button id="egg-link" class="button">Go see them</button>
+    <button id="egg-close" class="text-link">Back</button>
+  </div>
+
+  <div id="aim" hidden role="dialog" aria-modal="true" aria-label="Aim trainer">
+    <div class="garden-box">
+      <canvas id="aim-canvas"></canvas>
+      <p id="aim-status"></p>
+      <div class="garden-buttons">
+        <button id="aim-again" class="button" hidden>Play again</button>
+        <button id="aim-close" class="button secondary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="aura-error" hidden role="alertdialog" aria-labelledby="aura-title">
+    <div class="aura-box">
+      <h2 id="aura-title">UNK Client</h2>
+      <p><b>Error:</b> too much aura detected</p>
+      <div class="garden-buttons">
+        <button id="aura-more" class="button secondary">Add more aura</button>
+        <button id="aura-ok" class="button">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" role="status"></div>
+  <script src="vendor/skinview3d.js"></script>
+  <script src="music.js"></script>
+  <script src="cinematic.js"></script>
+  <script src="extras.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

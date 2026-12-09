@@ -1,0 +1,15 @@
+{
+  "name": "unk-client",
+  "productName": "UNK Client",
+  "version": "2.4.0",
+  "description": "HornyDemon's Minecraft launcher",
+  "author": "HornyDemon",
+  "main": "src/main.js",
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.18.0",
+    "discord-rpc": "^4.0.1",
+    "electron-updater": "^6.8.11",
+    "minecraft-launcher-core": "^3.18.2",
+    "msmc": "^5.0.5"
+  }
+}
